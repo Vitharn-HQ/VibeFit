@@ -33,6 +33,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-pink-900/20 to-slate-900 p-8">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Sample exercise and heart-rate metrics; no body sensing or exercise safety assessment. <button type="button" onClick={() => setIsTracking(v => !v)} aria-pressed={!isTracking}>{isTracking ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -93,7 +94,7 @@ function App() {
                     <Zap className="w-4 h-4 text-indigo-400" />
                     <span className="text-sm">Motion Tracking</span>
                   </div>
-                  <span className={isTracking ? 'text-green-400' : 'text-gray-400'} text-sm>
+                  <span className={(isTracking ? 'text-green-400' : 'text-gray-400') + ' text-sm'}>
                     {isTracking ? 'Active' : 'Paused'}
                   </span>
                 </div>
@@ -174,9 +175,10 @@ function App() {
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full py-2 bg-gradient-to-r from-pink-500 to-purple-500 rounded-xl font-semibold hover:from-pink-600 hover:to-purple-600 transition-all"
+                      onClick={() => exercise.completed ? window.alert('Sample exercise record only.') : setExercises(prev => prev.map(item => item.id === exercise.id ? {...item, completed:true} : item))}
+                    className="w-full py-2 bg-gradient-to-r from-pink-500 to-purple-500 rounded-xl font-semibold hover:from-pink-600 hover:to-purple-600 transition-all"
                     >
-                      {exercise.completed ? 'Review' : 'Start'}
+                      {exercise.completed ? 'Review demo' : 'Mark sample complete'}
                     </motion.button>
                   </motion.div>
                 ))}

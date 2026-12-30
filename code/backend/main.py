@@ -7,10 +7,17 @@ from datetime import datetime
 
 app = FastAPI(title="VibeFit API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -42,7 +49,7 @@ class MotionData(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "VibeFit API - Motion-Tracked Fitness Trainer", "version": "1.0.0"}
+    return {"message": "VibeFit API - Motion-Tracked Fitness Trainer (synthetic demo)", "version": "1.0.0"}
 
 @app.get("/health")
 async def health():
@@ -94,8 +101,10 @@ async def get_analytics():
 
 @app.post("/api/exercises/{exercise_id}/complete")
 async def complete_exercise(exercise_id: int, data: dict):
+    if not any(e["id"] == exercise_id for e in await get_exercises()):
+        raise HTTPException(status_code=404, detail="Sample exercise not found")
     return {
-        "message": "Exercise completed",
+        "message": "Demo exercise acknowledgement; not persisted",
         "exercise_id": exercise_id,
         "accuracy": data.get("accuracy", 0),
         "calories_burned": data.get("calories", 0),
@@ -113,4 +122,4 @@ async def get_goals():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)

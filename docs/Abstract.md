@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Sample exercise and heart-rate metrics; no body sensing or exercise safety assessment. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # VibeFit - Motion-Tracked Yoga and Fitness Trainer Dashboard
 
 ## Overview
