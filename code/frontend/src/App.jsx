@@ -32,7 +32,7 @@ function App() {
   const avgAccuracy = exercises.reduce((acc, e) => acc + e.accuracy, 0) / exercises.length
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-pink-900/20 to-slate-900 p-8">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-pink-900/20 to-slate-900 p-4 sm:p-8">
       <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Sample exercise and heart-rate metrics; no body sensing or exercise safety assessment. <button type="button" onClick={() => setIsTracking(v => !v)} aria-pressed={!isTracking}>{isTracking ? 'Pause simulation' : 'Resume simulation'}</button></div>
       <motion.div
         initial={{ opacity: 0, y: -20 }}
@@ -50,11 +50,11 @@ function App() {
           <p className="text-gray-400 text-lg">Motion-Tracked Yoga and Fitness Trainer Dashboard</p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8 min-w-0">
           <motion.div
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            className="lg:col-span-1 space-y-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="lg:col-span-1 min-w-0 space-y-6"
           >
             <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-2xl">
               <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
@@ -70,7 +70,7 @@ function App() {
                 >
                   <Activity className="w-12 h-12 text-white" />
                 </motion.div>
-                <div className="text-5xl font-bold mb-2">{heartRate}</div>
+                <div className="text-5xl font-bold mb-2">{Math.round(heartRate)}</div>
                 <div className="text-gray-400">BPM</div>
               </div>
 
@@ -125,9 +125,9 @@ function App() {
           </motion.div>
 
           <motion.div
-            initial={{ x: 50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            className="lg:col-span-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="min-w-0 lg:col-span-2"
           >
             <div className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10 shadow-2xl">
               <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">

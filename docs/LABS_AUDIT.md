@@ -21,7 +21,7 @@ Backend: `cd code/backend && python -m venv .venv`, activate the environment, in
 
 - Frontend: `npm run build` with pinned direct React/Vite/Tailwind dependencies, isolated shared dependency directory (not a production lockfile audit). **PASS**: Vite generated dist/index.html and bundled CSS/JS.
 - Backend: `pip install -r tests/requirements.txt` from project root after backend deps, then `python tests/test_demo_api.py`. Verified **9 API cases + 2 CORS preflights** against installed Python 3.12 / FastAPI 0.141.1 / Pydantic 2.13.4 / httpx 0.28.1. Pinned legacy backend dependency environment not independently recreated. Test calls use ASGI, no external network or real transactions.
-- Browser physical interaction flows, production deployment and real service integrations are unverified.
+- Browser: **PASS** actual Chromium smoke at desktop 1280px and mobile 390px after targeted repair. Round synthetic BPM display, reduce mobile padding, and replace horizontal intro transforms with fade. Verified pause/resume verified; document width and scroll width both 390px, no page errors and no external requests. Physical devices, comprehensive interaction flows and production deployment remain unverified.
 
 ## Release readiness
 
